@@ -16,21 +16,23 @@ class AdminMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if(!Auth::check()){
+        if (!Auth::check()) {
             return redirect()->route('login');
         }
 
         $user = Auth::user();
-        if(!$user->isAdimin)
+
+        if (!$user->isAdmin()) {
             Auth::logout();
-        
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
+
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
 
 
-        return redirect()
-        ->route('login')
-        ->with('error', 'acesso não autorizado');
+            return redirect()
+                ->route('login')
+                ->with('error', 'acesso não autorizado');
+        }
         return $next($request);
     }
 }

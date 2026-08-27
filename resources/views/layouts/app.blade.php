@@ -13,7 +13,7 @@
 </head>
 
 <body>
-    @if ($adimin ?? false)
+    @if ($admin ?? false)
         <div class="container-fluid min-vh-100 bg-light">
             <div class="row min-vh-100">
                 <div class="col-12 col-md-3 col-lg-2 bg-dark text-white p-3">
@@ -51,6 +51,7 @@
                                 Sair</button>
                         </form>
                     </div>
+                </div>
 
                     <div class="col-12 col-md-9 col-lg-10 p-0">
                         <nav class="navbar bg-white border-bottom px-3 px-md-4">
@@ -64,7 +65,7 @@
                                 </div>
                             </div>
                         </nav>
-                    </div>
+                    
                     <main class="p-3 p-md-4">
                         {{ $slot }}
                     </main>
