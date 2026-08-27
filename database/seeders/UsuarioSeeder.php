@@ -15,8 +15,8 @@ class UsuarioSeeder extends Seeder
     {
         User::create(
             [
-                'nome' => 'Adimin',
-                'email' => 'adimin@lanchonete.com',
+                'nome' => 'Admin',
+                'email' => 'admin@lanchonete.com',
                 'telefone' => '99999999',
                 'password' => 'password',
                 'tipo' => User::TIPO_ADMIN
